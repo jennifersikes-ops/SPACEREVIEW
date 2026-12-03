@@ -1,0 +1,579 @@
+<title>Earth & Sky Expedition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a game-like review for 8th graders, bright but clear
+   IDEA an expedition route from the ocean up through the sky into the galaxy, one stop per TEKS
+   PICTURE a full-bleed scene (ocean, sun, clouds, storm, EM wave, stars, galaxy) with numbered stops on a path
+   COLOUR night navy ground for the map, white work pages, one colour per station, signal orange accent
+   TYPE Big Shoulders Display + Lexend
+   LAYOUT hub: title band, map scene, station cards; station: notes beside lab, then questions, then write */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#10183a,#e8ecf8);--soft:light-dark(#525b7a,#a8b1cc);--panel:light-dark(#f2f5fb,#141b31);--line:light-dark(#d5dcea,#2a3354);--accent:#ff5a36;--good:light-dark(#0c7a41,#5ad895);--goodbg:light-dark(#e3f6ea,#123323);--bad:light-dark(#b42323,#ff8a8a);--badbg:light-dark(#fde8e8,#3a1717);--navy:#0b1433}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:12px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.top h1{font-size:clamp(44px,6vw,76px);font-weight:800}
+.top p{margin:.5em 0 0;color:#c4cde8;max-width:60ch}
+.who{background:#16224f;border:1px solid #2c3d7a;border-radius:14px;padding:16px;display:grid;gap:10px}
+.who .f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.who label{font-size:13px;color:#c4cde8;display:grid;gap:4px}
+.who input{background:#0b1433;border:1px solid #3a4c8c;border-radius:8px;padding:10px;font-size:16px;color:#fff}
+.who input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.prog{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#c4cde8;flex-wrap:wrap}
+.prog b{color:#fff;font-size:18px}
+.bar{height:10px;background:#0b1433;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.warn{color:#ffb4a3;font-size:14px;margin:0}
+.scene{background:var(--navy);line-height:0}
+.scene svg{width:100%;height:auto;display:block}
+.mk{cursor:pointer}
+.mk:hover circle.ring,.mk:focus circle.ring{stroke:var(--accent);stroke-width:6}
+.mk:focus{outline:none}
+.lb{font:600 15px Lexend,Verdana,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1433;stroke-width:5px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{display:grid;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:12px;padding:14px 16px 16px;cursor:pointer;min-height:150px;align-content:start}
+.card:hover,.card:focus-visible{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.card .n{font:800 30px "Big Shoulders Display",Impact,sans-serif;color:var(--c)}
+.card h3{font-size:24px}
+.card p{margin:0;font-size:14px;color:var(--soft)}
+.st{font-size:13px;font-weight:600;padding:3px 9px;border-radius:20px;justify-self:start;background:var(--bg);border:1px solid var(--line)}
+.st.done{background:var(--goodbg);color:var(--good);border-color:transparent}
+.st.lock{opacity:.7}
+.foot{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:24px;color:var(--soft);font-size:14px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.sh{background:var(--c);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.sh .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.sh a{color:#fff;font-weight:600}
+.sh h2{font-size:clamp(40px,5.5vw,64px);font-weight:800;margin-top:8px}
+.sh .meta{margin:6px 0 0;opacity:.92}
+.chip{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 16px;text-align:right;white-space:nowrap}
+.chip b{display:block;font:800 34px "Big Shoulders Display",Impact,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panel h3{font-size:28px;margin-bottom:8px;color:var(--c)}
+.notes ul{padding-left:1.1em;margin:.4em 0}
+.notes li{margin:.35em 0}
+.notes p{margin:.4em 0}
+.task{margin:0 0 12px;font-weight:500}
+.lab svg{display:block;width:100%;height:auto;border-radius:10px}
+.figrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row label{font-weight:500}
+.figrow .row{grid-template-columns:minmax(0,1fr);gap:4px}
+select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px;font-size:16px}
+select:focus{outline:2px solid var(--c);outline-offset:1px}
+.pw{display:grid;gap:4px}
+.pw.good select{border-color:var(--good);background:var(--goodbg)}
+.pw.bad select{border-color:var(--bad);background:var(--badbg)}
+.mark{color:var(--good);font-size:13px;font-weight:600}
+.fix{color:var(--bad);font-size:13px;font-weight:600}
+.labfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.labfoot .msg{color:var(--bad);font-size:14px}
+.score{font-weight:600;color:var(--good)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start}
+.mini b{font-size:14px}
+.sub{font:700 22px "Big Shoulders Display",Impact,sans-serif;margin:18px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chipb{border:1.5px solid var(--c);background:var(--bg);border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.chipb:disabled{opacity:.3;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.slot{border:1.5px dashed var(--line);border-radius:8px;min-height:54px;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:600;padding:2px}
+.slot.f{border-style:solid;border-color:var(--c)}
+.slot.good{background:var(--goodbg);border-color:var(--good)}
+.slot.bad{background:var(--badbg);border-color:var(--bad)}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px}
+.flow .fx{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-weight:600;font-size:14px}
+.flow .pw{width:min(100%,190px)}
+.flow .ar{color:var(--soft)}
+.ctl{display:grid;gap:10px}
+.ctl label{display:grid;gap:4px;font-weight:500}
+.ctl output{font-weight:600;color:var(--c)}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.ready{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:14px;margin-top:10px}
+.ready span{padding:6px 8px;border-radius:8px}
+.ready .y{background:var(--goodbg);color:var(--good)}
+.ready .n{background:var(--badbg);color:var(--bad)}
+.big{font:800 30px "Big Shoulders Display",Impact,sans-serif}
+.mission{border-left:5px solid var(--c);padding:8px 12px;background:var(--bg);border-radius:6px;margin-top:10px}
+.spin{animation:spin 7s linear infinite;transform-box:view-box;transform-origin:150px 150px}
+.spin.sh2{animation-name:spinr}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@keyframes spinr{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.q.right{border-color:var(--good)}
+.q.wrong{border-color:var(--bad)}
+.qn{margin:0;font-size:13px;color:var(--soft);font-weight:600}
+.qt{margin:4px 0 10px;font-weight:500;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:46px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:disabled{cursor:default}
+.opt .L{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:14px}
+.opt.is-c{background:var(--goodbg);border-color:var(--good)}
+.opt.is-x{background:var(--badbg);border-color:var(--bad)}
+.why{margin:10px 0 0;font-size:15px}
+.why b{color:var(--good)}
+.q.wrong .why b{color:var(--bad)}
+textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:16px;line-height:1.5;resize:vertical}
+textarea:focus{outline:2px solid var(--c)}
+.wc{font-size:14px;color:var(--soft);margin-top:6px}
+.wc.ok{color:var(--good);font-weight:600}
+.done{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:2px solid var(--c);border-radius:14px;padding:16px 20px}
+.done ul{list-style:none;padding:0;margin:6px 0 0;display:flex;gap:8px 18px;flex-wrap:wrap;font-size:15px}
+.done li.y{color:var(--good);font-weight:600}
+.done li.n{color:var(--soft)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.resp{border-left:4px solid var(--c);padding:6px 12px;margin:10px 0;background:var(--panel);border-radius:0 8px 8px 0;white-space:pre-wrap}
+.confirm{border:2px solid var(--accent);border-radius:14px;padding:16px;margin-top:14px}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.top .wrap{grid-template-columns:minmax(0,1fr)}.qs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.lb{display:none}.figrow{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.sh .wrap{grid-template-columns:minmax(0,1fr)}.chip{text-align:left}.done{grid-template-columns:minmax(0,1fr)}.who .f{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div id="app"><div class="top band"><div class="wrap"><div><h1>Earth & Sky Expedition</h1><p>Loading your expedition…</p></div></div></div></div>
+
+<script>
+{
+const KEY='earthSkyReview6wk_v1';
+const fresh=()=>({name:'',period:'',mc:{},it:{},wr:{},started:Date.now()});
+let S=fresh();
+const load=()=>{try{const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
+const rng=seed=>{let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647};
+const $=s=>document.querySelector(s);
+const MINW=20;
+
+const ST=[
+{id:'seasons',n:1,teks:'6.9A',title:'Season Station',sub:'Why Earth has seasons',c:'#a35f00',mins:10,
+notes:`<p><b>Earth’s axis is tilted 23.5°</b>, and the tilt always points the same direction in space (toward Polaris, the North Star) as Earth <b>revolves</b> around the Sun once a year.</p><ul>
+<li>The hemisphere <b>tilted toward the Sun</b> gets <b>direct sunlight</b> (the Sun is high in the sky) and <b>longer days</b>, so it has <b>summer</b>.</li>
+<li>The hemisphere <b>tilted away</b> gets <b>indirect</b>, spread-out sunlight and shorter days, so it has <b>winter</b>.</li>
+<li>Direct rays pack the same energy into a <b>smaller area</b>, so the ground heats up more.</li>
+<li><b>Solstices</b> (about June 21 and December 21): one hemisphere is tilted most toward the Sun.</li>
+<li><b>Equinoxes</b> (about March 20 and September 22): neither hemisphere is tilted toward the Sun, and day and night are about 12 hours everywhere.</li>
+<li>The hemispheres have <b>opposite seasons</b>. June is summer in Texas and winter in Australia.</li>
+<li>Distance is <b>not</b> the cause. Earth is closest to the Sun in early January.</li></ul>`,
+qs:[
+{q:'What causes Earth to have seasons?',a:['Earth gets closer to and farther from the Sun during the year','The tilt of Earth’s axis as Earth revolves around the Sun','Earth spins faster in the summer','The Sun gives off more energy in summer'],c:1,why:'Earth’s axis is tilted 23.5°. As Earth revolves, first one hemisphere and then the other is tilted toward the Sun and gets more direct sunlight.'},
+{q:'In June, the Northern Hemisphere has summer because it…',a:['is tilted away from the Sun','is closest to the Sun','is tilted toward the Sun and receives more direct rays','receives the same sunlight as the Southern Hemisphere'],c:2,why:'In June the Northern Hemisphere leans toward the Sun, so sunlight hits it more directly and days are longer.'},
+{q:'It is July and summer in Texas. What season is it in Australia (Southern Hemisphere)?',a:['Winter','Summer','Spring','Fall'],c:0,why:'When the Northern Hemisphere is tilted toward the Sun, the Southern Hemisphere is tilted away, so the seasons are opposite.'},
+{q:'On an equinox (around March 20 and September 22)…',a:['the North Pole points directly at the Sun','neither hemisphere is tilted toward the Sun, so day and night are about 12 hours everywhere','Earth stops revolving for a day','the Southern Hemisphere has its longest day of the year'],c:1,why:'At an equinox Earth’s tilt points sideways relative to the Sun, so both hemispheres get equal sunlight.'},
+{q:'Why does direct sunlight heat the ground more than indirect sunlight?',a:['Direct rays travel faster','Direct rays are a different color','Direct rays concentrate the same energy on a smaller area','Indirect rays contain no energy'],c:2,why:'Slanted (indirect) rays spread the same energy over a bigger area, so each spot gets less.'},
+{q:'Earth is actually closest to the Sun in early January, during Texas’s winter. What does this evidence show?',a:['Distance from the Sun is not what causes the seasons','Earth’s orbit is a perfect circle','The Northern Hemisphere is tilted toward the Sun in January','Seasons are caused by the Moon'],c:0,why:'If distance caused seasons, the whole Earth would have summer in January. The Northern Hemisphere has winter then because it is tilted away.'}],
+write:'Explain to a 5th grader why Texas is hot in July and cooler in December. Use the words tilt, direct sunlight, and revolve.'},
+{id:'tides',n:2,teks:'6.9B',title:'Tide Pool',sub:'Daily, spring, and neap tides',c:'#0b6b74',mins:10,
+notes:`<p><b>Tides</b> are the regular rise and fall of sea level, caused mainly by the <b>Moon’s gravity</b> pulling on Earth’s oceans. The Sun’s gravity helps, but the Moon has a bigger effect because it is <b>much closer</b>.</p><ul>
+<li>Gravity makes <b>two bulges</b> of water: one on the side facing the Moon and one on the opposite side. These are <b>high tides</b>. The areas in between have <b>low tides</b>.</li>
+<li>As Earth <b>rotates</b>, most coastlines pass through both bulges: <b>2 high tides and 2 low tides</b> about every 24 hours 50 minutes, so a high tide comes about every 12 hours 25 minutes.</li>
+<li><b>Spring tides</b>: the Sun, Earth, and Moon are in a <b>straight line</b> (new moon and full moon). Their pulls add together, giving the highest highs and lowest lows: the <b>greatest tidal range</b>.</li>
+<li><b>Neap tides</b>: the Sun and Moon are at <b>right angles</b> (first and third quarter moons). Their pulls partly cancel, giving the <b>smallest tidal range</b>.</li>
+<li>Each happens <b>about twice a month</b>. “Spring” here has nothing to do with the season.</li></ul>`,
+qs:[
+{q:'What is the main cause of ocean tides?',a:['Wind blowing across the ocean','The Moon’s gravity pulling on Earth’s oceans','Earthquakes on the sea floor','Rivers flowing into the ocean'],c:1,why:'The Moon’s gravity (with help from the Sun) pulls Earth’s water into two bulges.'},
+{q:'Most coastal places around the world have about how many high tides each day?',a:['1','2','4','None'],c:1,why:'There are two bulges, and Earth rotates through both of them each day.'},
+{q:'Spring tides happen when the Sun, Earth, and Moon are…',a:['at right angles to each other','in a straight line (new moon and full moon)','farthest apart, during the spring season','hidden by clouds'],c:1,why:'When all three line up, the Sun’s and Moon’s pulls add together.'},
+{q:'Neap tides happen during which moon phases?',a:['New moon and full moon','First quarter and third quarter','Only during a lunar eclipse','Waxing and waning gibbous'],c:1,why:'At the quarter moons the Sun and Moon pull at right angles, so their effects partly cancel.'},
+{q:'Compared to a neap tide, a spring tide has…',a:['a smaller difference between high and low tide','no high tide at all','the greatest difference between high and low tide','the same tidal range'],c:2,why:'Spring tides have the highest highs and lowest lows, so the tidal range is greatest.'},
+{q:'The Sun is much more massive than the Moon. Why does the Moon have a bigger effect on tides?',a:['The Moon is much closer to Earth','The Moon is made of water','The Moon gives off its own light','The Sun has no gravity'],c:0,why:'The Sun’s gravity affects tides less than the Moon’s because the Sun is so much farther away.'},
+{q:'A beach has a high tide at 6:00 a.m. About when will the next high tide be?',a:['6:00 p.m. the next day','About 12:00 noon','About 6:25 p.m.','About 9:00 a.m.'],c:2,why:'High tides come about every 12 hours 25 minutes, because the Moon moves a little along its orbit while Earth rotates.'}],
+write:'Tonight is a full moon. Predict the type of tide the beach will have and explain using the positions of the Sun, Earth, and Moon. Then predict the tide about one week later and explain why.'},
+{id:'weather',n:3,teks:'8.10A, 8.10B',title:'Weather Engine',sub:'Sun, water, air, and global winds',c:'#2563a8',mins:12,
+notes:`<p><b>The Sun</b> powers weather. It heats Earth <b>unevenly</b>, and the <b>hydrosphere</b> (water) and <b>atmosphere</b> (air) move that energy around.</p><ul>
+<li>The <b>equator</b> gets direct rays and heats most; the <b>poles</b> get indirect rays. Uneven heating causes differences in <b>air pressure</b>, and air moves from high to low pressure as <b>wind</b>.</li>
+<li><b>Land heats and cools faster than water.</b> Oceans store heat, so coastal places have milder temperatures. On a sunny day this causes a <b>sea breeze</b>.</li>
+<li>Sunlight <b>evaporates</b> water. Water vapor rises, cools, and <b>condenses</b> into clouds and rain, releasing heat into the air.</li>
+<li><b>Weather</b> is the conditions over hours or days. <b>Climate</b> is the average pattern in a region over many years (30 or more).</li>
+<li>Earth’s rotation causes the <b>Coriolis effect</b>: moving air curves to the <b>right in the Northern Hemisphere</b> and to the left in the Southern Hemisphere.</li>
+<li><b>Global winds</b> in the Northern Hemisphere: <b>trade winds</b> (0°–30°) blow from east to west; <b>prevailing westerlies</b> (30°–60°) blow from west to east; <b>polar easterlies</b> (60°–90°) blow from east to west.</li>
+<li>The <b>jet stream</b> is a fast river of air high in the atmosphere that moves west to east. With the westerlies, it steers U.S. weather from <b>west to east</b>.</li>
+<li><b>Air masses</b>: maritime tropical (mT) air from the Gulf of Mexico is warm and humid; continental polar (cP) air from Canada is cold and dry.</li></ul>`,
+qs:[
+{q:'What is the main source of energy that drives Earth’s weather?',a:['The Moon','Earth’s core','The Sun','Ocean tides'],c:2,why:'Sunlight heats Earth unevenly, which drives wind, evaporation, and clouds.'},
+{q:'Why is the equator warmer than the poles?',a:['It is closer to the Sun','It receives more direct sunlight all year','It has more volcanoes','The air there is thinner'],c:1,why:'Sunlight hits the equator nearly straight on, but strikes the poles at a low slant.'},
+{q:'“Dallas averages about 37 inches of rain per year.” This statement describes…',a:['weather, because it is about rain','climate, because it is a long-term average','weather, because it is about one city','neither weather nor climate'],c:1,why:'An average over many years is climate. Weather is what happens on a certain day.'},
+{q:'Storms in the United States usually move from west to east. Which wind pattern causes this?',a:['Trade winds','Prevailing westerlies','Polar easterlies','Sea breezes'],c:1,why:'The U.S. sits in the 30°–60° belt, where the prevailing westerlies and the jet stream blow west to east.'},
+{q:'The Coriolis effect, which curves winds and ocean currents, is caused by…',a:['Earth’s rotation','the Moon’s gravity','the tilt of Earth’s axis','ocean tides'],c:0,why:'Because Earth spins, moving air curves right in the Northern Hemisphere and left in the Southern.'},
+{q:'On a sunny afternoon at the beach, a cool breeze blows from the ocean onto the land. Why?',a:['Water heats up faster than land','Land heats up faster than water, so warm air rises over land and cooler ocean air moves in','The tide is coming in','The Moon pulls the air toward land'],c:1,why:'Land warms faster. Warm air over land rises, and cooler, denser air from the ocean flows in to replace it.'},
+{q:'An air mass forms over the Gulf of Mexico. What will it most likely be like?',a:['Cold and dry','Warm and humid','Cold and humid','Hot and dry'],c:1,why:'Air over warm tropical water becomes warm and humid: a maritime tropical air mass.'},
+{q:'How does the ocean (hydrosphere) affect weather?',a:['It stores heat from the Sun and adds water vapor to the air through evaporation','It blocks all sunlight','It has no effect on weather','It only affects tides'],c:0,why:'Oceans store and move huge amounts of heat and supply the water vapor that becomes clouds and rain.'}],
+write:'Explain how the Sun, the ocean (hydrosphere), and the atmosphere work together to produce a thunderstorm on a hot Texas summer afternoon.'},
+{id:'hurricane',n:4,teks:'8.10C',title:'Hurricane Lab',sub:'How tropical cyclones form',c:'#4446b0',mins:12,
+notes:`<p>A <b>tropical cyclone</b> is a huge, rotating system of thunderstorms with a <b>low-pressure center</b> that forms over <b>warm tropical oceans</b>.</p><ul>
+<li>Same storm, different names: <b>hurricane</b> (Atlantic and eastern Pacific), <b>typhoon</b> (northwestern Pacific), <b>cyclone</b> (Indian Ocean and South Pacific).</li>
+<li>Ingredients: ocean water about <b>80 °F (26.5 °C) or warmer</b>, <b>warm, humid air</b> (a maritime tropical air mass), <b>weak wind shear</b>, and a spot at least about <b>5° from the equator</b> so the Coriolis effect can start the spin.</li>
+<li>How it grows: warm water <b>evaporates</b>, moist air <b>rises</b>, water vapor <b>condenses</b> and releases heat, the air warms and rises faster, pressure drops, and more ocean air rushes in.</li>
+<li>Because of the <b>Coriolis effect</b>, storms spin <b>counterclockwise</b> in the Northern Hemisphere and clockwise in the Southern Hemisphere.</li>
+<li>Warm <b>ocean currents</b>, like the Gulf of Mexico’s <b>Loop Current</b>, can strengthen a storm. Cool water or <b>landfall</b> cuts off its fuel, so it weakens.</li>
+<li>Stages: tropical disturbance → <b>tropical depression</b> (under 39 mph) → <b>tropical storm</b> (39–73 mph, gets a name) → <b>hurricane</b> (74 mph or more, Categories 1–5).</li>
+<li>Parts: the calm <b>eye</b>, the <b>eyewall</b> with the strongest winds, and spiral <b>rain bands</b>.</li></ul>`,
+qs:[
+{q:'About how warm must ocean water be for a hurricane to form?',a:['50 °F (10 °C)','65 °F (18 °C)','80 °F (26.5 °C) or warmer','100 °F (38 °C) or warmer'],c:2,why:'Water around 80 °F or warmer supplies enough heat and moisture to fuel the storm.'},
+{q:'Hurricanes, typhoons, and cyclones are…',a:['three kinds of storms with different causes','the same kind of storm (tropical cyclone) with different names in different oceans','storms that only form over land','winter storms'],c:1,why:'Hurricane in the Atlantic and eastern Pacific, typhoon in the northwestern Pacific, cyclone in the Indian Ocean and South Pacific.'},
+{q:'Where does a hurricane get most of its energy?',a:['Lightning','Heat released when water vapor from the warm ocean condenses into clouds','Cold air from the poles','The Moon’s gravity'],c:1,why:'Evaporation from warm water loads the air with vapor; when it condenses, it releases heat that powers the storm.'},
+{q:'Why does a hurricane weaken after it makes landfall?',a:['It loses its supply of warm, moist ocean air','Land has stronger gravity','Trees absorb the wind','It runs out of lightning'],c:0,why:'Over land there is no warm ocean water to evaporate, so the storm loses its fuel.'},
+{q:'In the Northern Hemisphere, hurricanes spin…',a:['clockwise, because of the Moon','counterclockwise, because of the Coriolis effect','in no particular direction','counterclockwise, because of the tides'],c:1,why:'Air rushing toward the low-pressure center curves right, which sets up a counterclockwise spin.'},
+{q:'Which air mass most often feeds hurricanes that hit the Texas coast?',a:['Continental polar (cold, dry)','Maritime tropical (warm, humid)','Continental tropical (hot, dry)','Maritime polar (cool, moist)'],c:1,why:'Warm, humid maritime tropical air over the Gulf supplies the moisture a hurricane needs.'},
+{q:'Hurricanes almost never form right on the equator. Why?',a:['The water is too cold there','There are no clouds at the equator','The Coriolis effect is too weak there to start the storm spinning','The equator has no wind'],c:2,why:'The Coriolis effect is zero at the equator, so a storm there cannot start rotating.'},
+{q:'A hurricane in the Gulf of Mexico passes over the Loop Current, a warm ocean current. What will most likely happen?',a:['It will weaken quickly','It may strengthen, because the warm current supplies more heat and moisture','It will reverse direction','It will turn into a tornado'],c:1,why:'Deep, warm water gives the storm extra fuel, so it can intensify.'}],
+write:'Describe how warm ocean water and a maritime tropical air mass interact to form a hurricane. Include at least three conditions a hurricane needs.'},
+{id:'em',n:5,teks:'8.8B',title:'Wave Tower',sub:'Using electromagnetic waves',c:'#b42f63',mins:12,
+notes:`<p><b>Electromagnetic (EM) waves</b> carry energy and can travel through empty space at the speed of light. From <b>longest wavelength, lowest frequency, least energy</b> to shortest, highest, and most energy: <b>radio, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays</b>.</p><ul>
+<li><b>Wireless technology</b>: radio waves and microwaves carry radio, TV, Wi-Fi, Bluetooth, cell phone, and GPS signals.</li>
+<li><b>Microwaves</b>: microwave ovens make water molecules in food vibrate, producing thermal energy. Also used in radar.</li>
+<li><b>Fiber optics</b>: pulses of light (usually infrared) bounce along thin glass fibers to carry internet and phone data.</li>
+<li><b>Ultraviolet sterilization</b>: UV damages the DNA of bacteria and viruses, sterilizing water, air, and tools.</li>
+<li><b>X-rays</b>: pass through soft tissue but are absorbed by dense bone, making medical images. Also used in airport security.</li>
+<li><b>Radiation therapy</b>: beams of high-energy X-rays or gamma rays are aimed at tumors to destroy cancer cells.</li>
+<li><b>Astronomical observations</b>: objects in space give off every type of EM wave. Radio and infrared telescopes can see through dust clouds. X-ray and gamma-ray telescopes are put in space because Earth’s atmosphere blocks those waves.</li></ul>`,
+qs:[
+{q:'A doctor needs to see if a bone is broken. Which wave passes through skin but is blocked by bone?',a:['Radio waves','X-rays','Infrared','Microwaves'],c:1,why:'X-rays pass through soft tissue but are absorbed by dense bone, which shows up white on the image.'},
+{q:'Hospitals use ultraviolet (UV) lights to sterilize rooms and tools because UV…',a:['heats the room','damages the DNA of bacteria and viruses','makes surfaces shiny','is a sound wave'],c:1,why:'UV has enough energy to damage microorganisms’ DNA so they cannot reproduce.'},
+{q:'Fiber optic cables carry internet data by…',a:['sending pulses of light that reflect along thin glass fibers','sending sound waves through metal wires','using X-rays','using magnets'],c:0,why:'Light (usually infrared) bounces along inside the glass fiber, carrying data as on-and-off pulses.'},
+{q:'Which electromagnetic wave has the highest frequency and the most energy?',a:['Radio waves','Visible light','Ultraviolet','Gamma rays'],c:3,why:'Gamma rays have the shortest wavelength, highest frequency, and most energy.'},
+{q:'Wi-Fi, Bluetooth, and cell phones send signals using…',a:['gamma rays','X-rays','radio waves and microwaves','ultraviolet light'],c:2,why:'Low-energy radio waves and microwaves carry wireless signals safely through walls and air.'},
+{q:'Radiation therapy uses high-energy X-rays or gamma rays because…',a:['they are cheap','they have enough energy to damage and destroy cancer cells','they are visible to the eye','they heat food'],c:1,why:'Only high-energy waves can break apart the DNA of cancer cells.'},
+{q:'A microwave oven heats food by…',a:['making water molecules in the food vibrate, which produces thermal energy','shining ultraviolet light on the food','sending X-rays through the food','cooling the air around the food'],c:0,why:'Microwaves make water molecules vibrate faster, and that motion is thermal energy.'},
+{q:'Why do astronomers use telescopes that detect infrared, radio, and X-rays, not just visible light?',a:['Visible light does not exist in space','Objects in space give off many kinds of EM waves, and each reveals different information','Only X-rays travel through space','Telescopes cannot detect visible light'],c:1,why:'Different objects and events give off different waves. Infrared sees through dust; X-rays show very hot gas.'}],
+write:'Choose TWO electromagnetic waves. For each, describe one real-world use and explain why that wave’s energy (low or high) makes it right for the job.'},
+{id:'stars',n:6,teks:'8.9A',title:'Star Nursery',sub:'Life cycles and the H-R diagram',c:'#b8481a',mins:13,
+notes:`<p>A star’s life depends mostly on its <b>mass</b>. More massive stars burn their fuel faster and live shorter lives.</p><ul>
+<li>Every star is born in a <b>nebula</b>, a cloud of gas and dust. Gravity pulls it together into a <b>protostar</b>.</li>
+<li><b>Main sequence</b>: the star fuses <b>hydrogen into helium</b> in its core. This is the longest stage, about 90% of a star’s life.</li>
+<li><b>Sun-like (low- and medium-mass) stars</b>: main sequence → <b>red giant</b> → <b>planetary nebula</b> → <b>white dwarf</b>.</li>
+<li><b>Massive stars</b>: main sequence → <b>red supergiant</b> → <b>supernova</b> → <b>neutron star</b> or <b>black hole</b>.</li>
+<li>Color shows surface temperature: <b>blue</b> (hottest) → white → yellow → orange → <b>red</b> (coolest).</li></ul>
+<p><b>Hertzsprung-Russell (H-R) diagram</b>: brightness (luminosity) on the y-axis; surface temperature on the x-axis, with <b>hot stars on the left</b> and cool stars on the right.</p><ul>
+<li><b>Main sequence</b>: the diagonal band from hot and bright (upper left) to cool and dim (lower right). The Sun sits in the middle.</li>
+<li><b>Giants and supergiants</b>: upper right. They are cool but very bright because they are huge.</li>
+<li><b>White dwarfs</b>: lower left. They are hot but dim because they are tiny.</li></ul>`,
+qs:[
+{q:'Every star begins its life in a…',a:['black hole','nebula, a cloud of gas and dust','supernova','white dwarf'],c:1,why:'Gravity pulls gas and dust in a nebula together until fusion starts.'},
+{q:'During the main sequence stage, a star…',a:['fuses hydrogen into helium in its core','has run out of fuel','explodes','is a cloud of dust'],c:0,why:'Hydrogen fusion powers a main-sequence star for most of its life.'},
+{q:'What will happen to our Sun at the end of its life?',a:['It will explode as a supernova and become a black hole','It will become a red giant, then a white dwarf','It will turn into a neutron star','It will stay the same forever'],c:1,why:'The Sun is not massive enough to go supernova. It will swell into a red giant, shed a planetary nebula, and leave a white dwarf.'},
+{q:'A star 20 times more massive than the Sun will most likely end as…',a:['a white dwarf','a planetary nebula only','a supernova, leaving a neutron star or black hole','a red dwarf'],c:2,why:'Massive stars become red supergiants and explode as supernovas.'},
+{q:'On an H-R diagram, where are white dwarfs found, and why?',a:['Upper right: cool and huge','Lower left: hot but dim, because they are very small','Middle: just like the Sun','Upper left: hot and bright'],c:1,why:'White dwarfs are hot (left side) but so small that they give off little light (bottom).'},
+{q:'Which star color shows the hottest surface temperature?',a:['Red','Orange','Yellow','Blue'],c:3,why:'Blue stars are the hottest; red stars are the coolest.'},
+{q:'About 90% of stars, including the Sun, are found on which part of the H-R diagram?',a:['Main sequence','Supergiants','White dwarfs','Giants'],c:0,why:'Stars spend most of their lives fusing hydrogen on the main sequence.'},
+{q:'Betelgeuse is a red supergiant. Where would you plot it on an H-R diagram?',a:['Lower left','Lower right','Upper right','Upper left'],c:2,why:'Red means cool (right side), and supergiants are very bright (top).'}],
+write:'Compare the life cycle of a Sun-like star with the life cycle of a massive star. How are they the same, how are they different, and why does mass matter?'},
+{id:'galaxies',n:7,teks:'8.9B',title:'Galaxy Gallery',sub:'Galaxy types and our home',c:'#6a34b0',mins:10,
+notes:`<p>A <b>galaxy</b> is a huge system of billions of stars, gas, and dust held together by <b>gravity</b>. Galaxies are grouped by shape.</p><ul>
+<li><b>Spiral</b>: a flat, rotating <b>disk</b> with a bright central <b>bulge</b> and <b>spiral arms</b>. The arms hold lots of gas and dust, where <b>new, young blue stars</b> form. Some have a bar of stars across the center (<b>barred spiral</b>). Examples: the Milky Way and Andromeda.</li>
+<li><b>Elliptical</b>: round to football-shaped, with <b>no arms</b>. Mostly <b>old red and yellow stars</b> and little gas or dust, so few new stars form.</li>
+<li><b>Irregular</b>: <b>no definite shape</b>, often pulled out of shape by the gravity of nearby galaxies. Lots of gas and dust. Examples: the Large and Small Magellanic Clouds.</li></ul>
+<p><b>Our home:</b> the Milky Way is a <b>barred spiral galaxy</b> about 100,000 light-years across with hundreds of billions of stars. Our solar system sits in the disk, in a small arm called the <b>Orion Arm</b>, about <b>26,000 light-years from the center</b>: not at the center and not at the edge.</p>
+<p><b>Scale:</b> Earth → solar system → Milky Way galaxy → universe.</p>`,
+qs:[
+{q:'Which type of galaxy has no definite shape?',a:['Spiral','Elliptical','Irregular','Barred spiral'],c:2,why:'Irregular galaxies have no regular shape, often because nearby galaxies pull on them.'},
+{q:'A galaxy is round to oval, has no arms, contains mostly old stars, and has little gas and dust. It is…',a:['spiral','elliptical','irregular','a nebula'],c:1,why:'Those are the features of an elliptical galaxy.'},
+{q:'The Milky Way is a…',a:['barred spiral galaxy','elliptical galaxy','irregular galaxy','single star cluster'],c:0,why:'The Milky Way has a central bar, a bulge, and spiral arms in a flat disk.'},
+{q:'Where is our solar system located in the Milky Way?',a:['At the very center','In the Orion Arm, in the disk about 26,000 light-years from the center','Outside the galaxy','At the far outer edge of the disk'],c:1,why:'We live in a small arm about halfway out in the disk, far from the crowded center.'},
+{q:'The Large Magellanic Cloud is a small galaxy near the Milky Way with no clear shape. It is classified as…',a:['spiral','elliptical','irregular','a solar system'],c:2,why:'No definite shape means irregular.'},
+{q:'Which feature do spiral galaxies have that elliptical galaxies do not?',a:['Stars','Gravity','A flat, rotating disk with arms full of gas, dust, and new stars','Planets'],c:2,why:'Ellipticals have no disk or arms and little gas, so few new stars form in them.'}],
+write:'Pick two galaxy types. For each, describe its shape, the age of most of its stars, and how much gas and dust it has.'}
+];
+const FINAL={id:'final',n:8,teks:'All six weeks TEKS',title:'Final Summit',sub:'Mixed challenge',c:'#c2410c',mins:15,
+qs:[
+{t:'6.9A',q:'On December 21, which part of Earth receives the most direct rays of sunlight?',a:['The North Pole','The Tropic of Cancer (23.5° N)','The Tropic of Capricorn (23.5° S)','Texas'],c:2,why:'In December the Southern Hemisphere is tilted toward the Sun, so the direct rays hit 23.5° S.'},
+{t:'6.9B',q:'A fisherman sees a full moon and very high tides. About one week later, at the third quarter moon, he should expect…',a:['even higher tides','a smaller difference between high and low tide (neap tide)','no tides at all','only one high tide per day'],c:1,why:'A week after full moon the Sun and Moon are at right angles, giving neap tides.'},
+{t:'8.8B',q:'Which list is in order from LONGEST to SHORTEST wavelength?',a:['X-rays, visible light, microwaves, radio waves','Radio waves, microwaves, visible light, X-rays','Visible light, radio waves, X-rays, microwaves','Microwaves, radio waves, X-rays, visible light'],c:1,why:'Radio waves are longest; X-rays (and gamma rays) are shortest.'},
+{t:'8.8B',q:'X-ray telescopes are placed in space instead of on the ground because…',a:['Earth’s atmosphere absorbs most X-rays from space','X-rays only exist on the Moon','space is darker','X-rays travel slower in air'],c:0,why:'The atmosphere blocks X-rays, which protects us but also hides them from ground telescopes.'},
+{t:'8.9A',q:'Star P is hot and blue. Star Q is cool and red. Both are on the main sequence. Which is true?',a:['Star P is brighter (more luminous) than Star Q','Star Q is brighter than Star P','They have the same brightness','Star P is a white dwarf'],c:0,why:'On the main sequence, hotter stars are also brighter: upper left versus lower right.'},
+{t:'8.9A',q:'Why do massive stars have much shorter lives than small stars?',a:['They use up their hydrogen fuel much faster','They are farther from Earth','They have less gravity','They are made of different elements'],c:0,why:'Stronger gravity squeezes the core, so fusion runs much faster and the fuel runs out sooner.'},
+{t:'8.9B',q:'An image shows a galaxy with a bright central bulge, a flat disk, and arms dotted with young blue stars. It is…',a:['an elliptical galaxy','an irregular galaxy','a spiral galaxy','a nebula'],c:2,why:'Bulge, disk, and arms with new stars mean spiral.'},
+{t:'8.9B',q:'Which list goes from SMALLEST to LARGEST?',a:['Solar system, Earth, universe, Milky Way','Earth, solar system, Milky Way galaxy, universe','Milky Way, Earth, solar system, universe','Earth, Milky Way, solar system, universe'],c:1,why:'Earth is in the solar system, which is in the Milky Way, which is one of billions of galaxies in the universe.'},
+{t:'8.10A',q:'Galveston, on the coast, has milder winters and summers than inland cities. Why?',a:['Water heats up and cools down more slowly than land','Galveston is closer to the Sun','Coastal cities have no wind','The ocean has no effect on temperature'],c:0,why:'The Gulf stores heat, keeping nearby air from getting as hot or as cold.'},
+{t:'8.10B',q:'In winter, the jet stream dips south over Texas. What weather will Texas most likely get?',a:['Hot, humid air from the Gulf','Cold, dry air from Canada (a continental polar air mass)','A hurricane','No change'],c:1,why:'A southward dip in the jet stream lets cold polar air flow down into Texas.'},
+{t:'8.10C',q:'Atlantic hurricane season runs from June through November. Why then?',a:['The ocean water is warmest then','The Moon is closest then','Winds are strongest in winter','Earth is closest to the Sun then'],c:0,why:'By late summer and fall the ocean has absorbed months of sunlight and is warmest.'},
+{t:'8.10C',q:'Which set of conditions is MOST likely to produce a hurricane?',a:['Cool water, dry air, strong wind shear','Warm water (80 °F or more), humid air, weak wind shear, about 10° N latitude','Warm water right on the equator','Cold water near the North Pole'],c:1,why:'Hurricanes need warm water, moist air, weak shear, and enough Coriolis effect to spin.'}],
+write:'A tropical storm in the Gulf of Mexico moves over water that is 88 °F, then heads toward the Texas coast. Make a claim about what happens to the storm over the warm water and after it reaches land. Support your claim with evidence and reasoning.'};
+const ALL=[...ST,FINAL];
+const byId=Object.fromEntries(ALL.map(s=>[s.id,s]));
+const LABMAX={seasons:20,tides:20,weather:24,hurricane:20,em:21,stars:24,galaxies:16,final:0};
+
+const mcRight=s=>s.qs.reduce((n,q,i)=>n+(S.mc[s.id+'-'+i]===q.c?1:0),0);
+const mcDone=s=>s.qs.every((q,i)=>S.mc[s.id+'-'+i]!==undefined);
+const score=s=>mcRight(s)*10+(S.it[s.id]?.score||0);
+const maxOf=s=>s.qs.length*10+LABMAX[s.id];
+const labDone=s=>s.id==='final'||!!S.it[s.id];
+const isDone=s=>mcDone(s)&&labDone(s)&&words(S.wr[s.id])>=MINW;
+const started=s=>s.qs.some((q,i)=>S.mc[s.id+'-'+i]!==undefined)||!!S.it[s.id]||words(S.wr[s.id])>0;
+const total=()=>ALL.reduce((n,s)=>n+score(s),0);
+const totalMax=()=>ALL.reduce((n,s)=>n+maxOf(s),0);
+const stationsDone=()=>ST.filter(isDone).length;
+
+/* ---------- select helpers ---------- */
+function selHTML(it,saved,pre){
+  const id=pre+'-'+it.k;
+  if(saved){const v=saved.ans[it.k];const good=it.ok.includes(v);
+    return `<span class="pw ${good?'good':'bad'}"><select id="${id}" disabled>${it.opts.map((o,i)=>`<option ${i===v?'selected':''}>${o}</option>`).join('')}</select>${good?'<span class="mark">Correct</span>':`<span class="fix">Answer: ${it.opts[it.ok[0]]}</span>`}</span>`}
+  return `<span class="pw"><select id="${id}"><option value="">Choose…</option>${it.opts.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select></span>`;
+}
+const rowsHTML=(items,saved,pre)=>items.map(it=>`<div class="row"><label for="${pre}-${it.k}">${it.label}</label>${selHTML(it,saved,pre)}</div>`).join('');
+function gradeRows(items,pts,pre){let sc=0,ans={};for(const it of items){const el=document.getElementById(pre+'-'+it.k);if(!el||el.value==='')return null;const v=+el.value;ans[it.k]=v;if(it.ok.includes(v))sc+=pts}return{score:sc,max:items.length*pts,ans}}
+const merge=(...r)=>r.some(x=>!x)?null:{score:r.reduce((n,x)=>n+x.score,0),max:r.reduce((n,x)=>n+x.max,0),ans:Object.assign({},...r.map(x=>x.ans))};
+
+/* ---------- drawings ---------- */
+const sin=d=>Math.sin(d*Math.PI/180),cos=d=>Math.cos(d*Math.PI/180);
+function galaxy(type,seed,o={}){
+  const R=rng(seed),gid='g'+seed;let s='';
+  for(let i=0;i<30;i++)s+=`<circle cx="${(R()*160).toFixed(1)}" cy="${(R()*120).toFixed(1)}" r="${(R()*.7+.2).toFixed(2)}" fill="#fff" opacity="${(R()*.5+.2).toFixed(2)}"/>`;
+  let g='';
+  if(type==='spiral'){
+    const bar=o.bar?14:5;
+    g+=`<ellipse cx="0" cy="0" rx="50" ry="50" fill="url(#${gid}d)"/>`;
+    if(o.bar)g+=`<ellipse cx="0" cy="0" rx="17" ry="5" fill="#ffe6b8" opacity=".85"/>`;
+    for(let a=0;a<2;a++)for(let i=0;i<150;i++){const t=i/150,ang=a*Math.PI+t*3.4*Math.PI/ (o.bar?1.25:1),r=bar+t*46;
+      const x=r*Math.cos(ang)+(R()-.5)*5,y=r*Math.sin(ang)+(R()-.5)*5;const blue=R()>.35;
+      g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R()*1.1+.4).toFixed(2)}" fill="${blue?'#a9c8ff':'#fff1d6'}" opacity="${(.9-t*.45).toFixed(2)}"/>`}
+    g+=`<circle r="${o.bar?8:11}" fill="url(#${gid}c)"/>`;
+    s+=`<g transform="translate(80 60) rotate(${o.rot||0}) scale(1 ${o.tilt||1})">${g}</g>`;
+  }else if(type==='elliptical'){
+    const e=o.e||1;
+    g+=`<ellipse rx="${38*e}" ry="38" fill="url(#${gid}c)"/>`;
+    for(let i=0;i<160;i++){const r=Math.abs((R()+R()+R()-1.5))*30,a=R()*6.283;g+=`<circle cx="${(r*Math.cos(a)*e).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${(R()*.8+.3).toFixed(2)}" fill="#ffd9a8" opacity=".75"/>`}
+    s+=`<g transform="translate(80 60) rotate(${o.rot||0}) scale(1 .78)">${g}</g>`;
+  }else{
+    for(let k=0;k<6;k++){const cx=35+R()*90,cy=25+R()*70,rr=6+R()*10;
+      g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(rr*1.6).toFixed(1)}" fill="#7aa2ff" opacity=".12"/>`;
+      for(let i=0;i<26;i++){const a=R()*6.283,r=R()*rr;g+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)*.8).toFixed(1)}" r="${(R()*1.1+.3).toFixed(2)}" fill="${R()>.8?'#ff9ec7':R()>.4?'#b9d0ff':'#fff'}" opacity=".85"/>`}}
+    s+=g;
+  }
+  return `<svg viewBox="0 0 160 120" role="img" aria-label="Galaxy image"><defs><radialGradient id="${gid}c"><stop offset="0" stop-color="#fff7e0"/><stop offset=".45" stop-color="#ffd38a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9b4a" stop-opacity="0"/></radialGradient><radialGradient id="${gid}d"><stop offset="0" stop-color="#8fa9ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fa9ff" stop-opacity="0"/></radialGradient></defs><rect width="160" height="120" fill="#05070f"/>${s}</svg>`;
+}
+
+/* ---------- labs ---------- */
+const LABS={};const HV={t:78,h:50,sh:'1',lat:'0',land:false,hit:false};
+LABS.seasons=(el,saved)=>{
+  const opts=['Northern Hemisphere summer (June)','Northern Hemisphere winter (December)','Equinox (March or September)'];
+  const P={A:[455,150,18,'L',1],B:[260,246,22,'U',2],C:[65,150,18,'R',0],D:[260,58,14,'D',2]};
+  const items=Object.keys(P).map(k=>({k,label:'Earth '+k,opts,ok:[P[k][4]]}));
+  let orbit=`<svg viewBox="0 0 520 300" role="img" aria-label="Earth at four positions around the Sun"><rect width="520" height="300" fill="#0b1433"/><ellipse cx="260" cy="152" rx="196" ry="95" fill="none" stroke="#5d6fa8" stroke-dasharray="6 6"/><circle cx="260" cy="152" r="50" fill="#ffc533" opacity=".22"/><circle cx="260" cy="152" r="34" fill="#ffc533"/><text x="260" y="157" text-anchor="middle" font-size="14" font-weight="600" fill="#5a3b00">Sun</text>`;
+  for(const k in P){const[x,y,r,d]=P[k];
+    const dark={L:`M${x},${y-r} A${r},${r} 0 0 1 ${x},${y+r} Z`,R:`M${x},${y-r} A${r},${r} 0 0 0 ${x},${y+r} Z`,U:`M${x-r},${y} A${r},${r} 0 0 0 ${x+r},${y} Z`,D:`M${x-r},${y} A${r},${r} 0 0 1 ${x+r},${y} Z`}[d];
+    const dx=sin(23.5)*r*1.6,dy=cos(23.5)*r*1.6;
+    orbit+=`<g class="mk" data-p="${k}" tabindex="0" role="button" aria-label="Close-up of Earth ${k}"><circle class="ring" cx="${x}" cy="${y}" r="${r+7}" fill="transparent" stroke="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3aa0d8"/><path d="${dark}" fill="#050a1e" opacity=".7"/><line x1="${(x-dx).toFixed(1)}" y1="${(y+dy).toFixed(1)}" x2="${(x+dx).toFixed(1)}" y2="${(y-dy).toFixed(1)}" stroke="#fff" stroke-width="2"/><text x="${(x+dx+3).toFixed(1)}" y="${(y-dy-3).toFixed(1)}" font-size="12" fill="#fff">N</text><text x="${x}" y="${y+r+22}" text-anchor="middle" font-size="17" font-weight="700" fill="#ffd27a">${k}</text></g>`}
+  orbit+=`</svg>`;
+  el.innerHTML=`<p class="task">Click each Earth to see a close-up of how sunlight hits it. Then label each position for the Northern Hemisphere.</p><div class="figrow">${orbit}<div id="cu"></div></div>${rowsHTML(items,saved,'se')}`;
+  const cu=p=>{const t={A:23.5,B:0,C:-23.5,D:0}[p],cx=175,cy=112,r=78;
+    const ux=sin(t),uy=-cos(t),vx=cos(t),vy=sin(t);
+    let rays='';for(let i=0;i<5;i++){const y=50+i*31;rays+=`<line x1="6" y1="${y}" x2="62" y2="${y}" stroke="#ffc533" stroke-width="3"/><path d="M62,${y-6} L74,${y} L62,${y+6}Z" fill="#ffc533"/>`}
+    $('#cu').innerHTML=`<svg viewBox="0 0 270 250" role="img" aria-label="Close-up of Earth ${p}"><rect width="270" height="250" fill="#0b1433"/>${rays}<circle cx="${cx}" cy="${cy}" r="${r}" fill="#3aa0d8"/><path d="M${cx},${cy-r} A${r},${r} 0 0 1 ${cx},${cy+r} Z" fill="#050a1e" opacity=".68"/><line x1="${(cx-vx*r).toFixed(1)}" y1="${(cy-vy*r).toFixed(1)}" x2="${(cx+vx*r).toFixed(1)}" y2="${(cy+vy*r).toFixed(1)}" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.5"/><line x1="${(cx-ux*100).toFixed(1)}" y1="${(cy-uy*100).toFixed(1)}" x2="${(cx+ux*100).toFixed(1)}" y2="${(cy+uy*100).toFixed(1)}" stroke="#fff" stroke-width="3"/><text x="${(cx+ux*100+4).toFixed(1)}" y="${(cy+uy*100+4).toFixed(1)}" fill="#fff" font-size="15" font-weight="700">N</text><text x="${(cx+vx*r*.55).toFixed(1)}" y="${(cy+vy*r*.55+16).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="12" style="paint-order:stroke;stroke:#0b1433;stroke-width:3px">equator</text><circle cx="${cx-r}" cy="${cy}" r="6" fill="#ff5a36" stroke="#fff" stroke-width="2"/><text x="10" y="238" fill="#ffd27a" font-size="13">Earth ${p}: red dot = most direct rays</text></svg>`};
+  cu('C');
+  el.querySelectorAll('.mk').forEach(g=>{g.onclick=()=>cu(g.dataset.p);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cu(g.dataset.p)}}});
+  return()=>gradeRows(items,5,'se');
+};
+LABS.tides=(el,saved)=>{
+  const opts=['Spring tide (biggest range)','Neap tide (smallest range)'];
+  const sc=[['top',1],['left',0],['bottom',1],['right',0]];
+  const items=sc.map((s,i)=>({k:'s'+i,label:'Scene '+(i+1),opts,ok:[s[1]]}));
+  const draw=(m,show)=>{const pos={left:[62,75],right:[178,75],top:[120,24],bottom:[120,126]}[m];const horiz=m==='left'||m==='right';const spring=m==='left'||m==='right';
+    let rays='';for(let i=0;i<4;i++){const y=30+i*30;rays+=`<line x1="2" y1="${y}" x2="22" y2="${y}" stroke="#ffc533" stroke-width="2"/><path d="M22,${y-4} L30,${y} L22,${y+4}Z" fill="#ffc533"/>`}
+    const a=show?(spring?42:33):29,b=show?(spring?26:29):29;
+    return `<svg viewBox="0 0 220 150" role="img" aria-label="Sun, Earth and Moon positions"><rect width="220" height="150" fill="#0b1433"/>${rays}<text x="4" y="146" font-size="10" fill="#ffd27a">Sunlight</text><ellipse cx="120" cy="75" rx="${horiz?a:b}" ry="${horiz?b:a}" fill="#2fb3c4" opacity=".55"/><circle cx="120" cy="75" r="20" fill="#3f8f4e"/><circle cx="${pos[0]}" cy="${pos[1]}" r="9" fill="#555b6e"/><path d="M${pos[0]},${pos[1]-9} A9,9 0 0 0 ${pos[0]},${pos[1]+9} Z" fill="#e6e8ef"/><text x="${m==='top'||m==='bottom'?pos[0]+14:pos[0]}" y="${m==='top'||m==='bottom'?pos[1]+4:pos[1]+24}" text-anchor="${m==='top'||m==='bottom'?'start':'middle'}" font-size="11" fill="#fff">Moon</text></svg>`};
+  el.innerHTML=`<p class="task">In each scene, sunlight comes from the left. Decide whether Earth has a spring tide or a neap tide.${saved?' The water bulges now show the answer.':''}</p><div class="grid2">${sc.map((s,i)=>`<div class="mini"><b>Scene ${i+1}</b>${draw(s[0],!!saved)}${selHTML(items[i],saved,'ti')}</div>`).join('')}</div>`;
+  return()=>gradeRows(items,5,'ti');
+};
+LABS.weather=(el,saved)=>{
+  const names=['Trade winds','Prevailing westerlies','Polar easterlies'],dirs=['Blow from east to west','Blow from west to east'];
+  const belts=[{k:'n1',label:'Belt 1 (0°–30° N): name',opts:names,ok:[0]},{k:'d1',label:'Belt 1: direction',opts:dirs,ok:[0]},{k:'n2',label:'Belt 2 (30°–60° N): name',opts:names,ok:[1]},{k:'d2',label:'Belt 2: direction',opts:dirs,ok:[1]},{k:'n3',label:'Belt 3 (60°–90° N): name',opts:names,ok:[2]},{k:'d3',label:'Belt 3: direction',opts:dirs,ok:[0]}];
+  const WC=['Weather','Climate'];
+  const st=[['It is raining in Houston right now.',0],['Phoenix gets less than 10 inches of rain in a typical year.',1],['A cold front will drop temperatures 20 degrees tomorrow.',0],['Florida has hot, humid summers most years.',1],['Winds are gusting to 30 mph this afternoon.',0],['The Amazon rainforest is warm and wet all year.',1]];
+  const sitems=st.map((s,i)=>({k:'w'+i,label:s[0],opts:WC,ok:[s[1]]}));
+  const cx=170,cy=205,R=185,yl=l=>cy-R*sin(l);
+  const arrow=(y,dir,dy)=>{const hw=Math.sqrt(R*R-(y-cy)**2)-18;let s='';const n=y<60?1:3;for(let i=0;i<n;i++){const x=n===1?cx+34:cx-hw*.6+i*hw*.6;const L=n===1?30:34;const x1=x+(dir<0?L/2:-L/2),x2=x-(dir<0?L/2:-L/2);const y1=y-dy/2,y2=y+dy/2;s+=`<line x1="${x1.toFixed(1)}" y1="${y1}" x2="${x2.toFixed(1)}" y2="${y2}" stroke="#ffd447" stroke-width="3.5" marker-end="url(#ah)"/>`}return s};
+  const globe=`<svg viewBox="0 0 340 320" role="img" aria-label="Northern Hemisphere wind belts"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#ffd447"/></marker><clipPath id="gl"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><rect width="340" height="320" fill="#0b1433"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#2a7fc0"/><g clip-path="url(#gl)"><rect x="0" y="${yl(30)}" width="340" height="${cy-yl(30)}" fill="#e8a33a" opacity=".35"/><rect x="0" y="${yl(60)}" width="340" height="${yl(30)-yl(60)}" fill="#5bc27a" opacity=".3"/><rect x="0" y="0" width="340" height="${yl(60)}" fill="#ffffff" opacity=".35"/><rect x="0" y="${cy}" width="340" height="200" fill="#0b1433" opacity=".55"/></g>${[0,30,60].map(l=>`<line x1="${cx-Math.sqrt(R*R-(yl(l)-cy)**2)}" y1="${yl(l)}" x2="${cx+Math.sqrt(R*R-(yl(l)-cy)**2)}" y2="${yl(l)}" stroke="#fff" stroke-width="1.5"/>`).join('')}<text x="4" y="${cy+4}" fill="#fff" font-size="12">0°</text><text x="4" y="${yl(30)+4}" fill="#fff" font-size="12">30° N</text><text x="4" y="${yl(60)+4}" fill="#fff" font-size="12">60° N</text><text x="${cx}" y="${(cy+yl(30))/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:#0b1433;stroke-width:4px">Belt 1</text><text x="${cx}" y="${(yl(30)+yl(60))/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:#0b1433;stroke-width:4px">Belt 2</text><text x="${cx-30}" y="${yl(60)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:#0b1433;stroke-width:4px">Belt 3</text>${saved?arrow((cy+yl(30))/2+20,-1,8)+arrow((yl(30)+yl(60))/2+18,1,-8)+arrow(yl(60)-12,-1,4):''}<text x="${cx}" y="${cy+30}" text-anchor="middle" fill="#c4cde8" font-size="12">Southern Hemisphere</text><text x="336" y="314" text-anchor="end" fill="#c4cde8" font-size="11">West ← → East</text></svg>`;
+  el.innerHTML=`<p class="task">Name each Northern Hemisphere wind belt and choose its direction.${saved?' Yellow arrows now show the real winds, curved by the Coriolis effect.':''}</p><div class="figrow">${globe}<div>${rowsHTML(belts,saved,'wb')}</div></div><p class="sub">Weather or climate?</p>${rowsHTML(sitems,saved,'wc')}`;
+  return()=>merge(gradeRows(belts,2,'wb'),gradeRows(sitems,2,'wc'));
+};
+LABS.hurricane=(el,saved)=>{
+  const v=HV;let hit=saved?!!saved.ans.mission:HV.hit;
+  const stOpts=['Tropical depression','Tropical storm','Hurricane','Tropical disturbance'];
+  const stages=[1,2,3,4].map((n,i)=>({k:'g'+n,label:'Stage '+n+(n===1?' (weakest)':n===4?' (strongest)':''),opts:stOpts,ok:[[3,0,1,2][i]]}));
+  const arms=(()=>{let s='';for(let a=0;a<4;a++){let d='';for(let i=0;i<=40;i++){const t=i/40,r=128*(1-t)+12,f=a*Math.PI/2-3.3*t;d+=(i?'L':'M')+(150+r*Math.cos(f)).toFixed(1)+','+(150+r*Math.sin(f)).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".35"/><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`}return s})();
+  el.innerHTML=`<p class="task"><b>Mission:</b> set the ocean and air conditions to build a major hurricane (Category 3 or stronger). Then send it ashore and watch what happens.</p>
+  <div class="figrow"><div><svg viewBox="0 0 300 300" role="img" aria-label="Storm simulator"><defs><linearGradient id="oc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f5a8a"/><stop offset="1" stop-color="#0a2f5c"/></linearGradient></defs><rect id="sea" width="300" height="300" fill="url(#oc)"/><path id="landp" d="M0,210 C80,190 160,230 300,200 L300,300 L0,300Z" fill="#6b8f4a" opacity="0"/><g id="stg"><g id="spn" class="spin">${arms}<circle cx="150" cy="150" r="22" fill="#fff" opacity=".9"/><circle id="eye" cx="150" cy="150" r="9" fill="#0a2f5c"/></g></g></svg></div>
+  <div class="ctl"><label>Ocean temperature: <output id="to"></output><input type="range" id="ht" min="70" max="90" step="1"></label><label>Humidity: <output id="ho"></output><input type="range" id="hh" min="20" max="100" step="5"></label><label>Wind shear<select id="hs"><option value="1">High (winds change a lot with height)</option><option value="0">Low (winds steady with height)</option></select></label><label>Location<select id="hl"><option value="0">On the equator (0°)</option><option value="15">15° N, tropical Atlantic</option><option value="-15">15° S, South Pacific</option><option value="40">40° N, off New England</option></select></label><button class="btn ghost" id="hland" type="button">Send it ashore</button></div></div>
+  <div class="big" id="hcat"></div><div id="hwhy"></div><div class="ready" id="hready"></div><div class="mission" id="hmis"></div>
+  <p class="sub">Put the stages in order</p>${rowsHTML(stages,saved,'hs')}`;
+  const upd=()=>{
+    const lat=+v.lat,need=[[v.t>=80,'Warm water (80 °F+)'],[v.h>=60,'Humid air (60%+)'],[v.sh==='0','Low wind shear'],[Math.abs(lat)>=5&&Math.abs(lat)<=30,'Tropics, 5°–30° from equator']];
+    const ok=need.every(n=>n[0]);let w=ok?Math.round(45+(v.t-80)*13+(v.h-60)*.4):0;if(v.land)w=Math.round(w*.35);
+    const cat=w>=157?'Category 5 hurricane':w>=130?'Category 4 hurricane':w>=111?'Category 3 hurricane':w>=96?'Category 2 hurricane':w>=74?'Category 1 hurricane':w>=39?'Tropical storm':w>0?'Tropical depression':'Scattered thunderstorms';
+    $('#to').textContent=v.t+' °F';$('#ho').textContent=v.h+'%';$('#hcat').textContent=cat+(w?` · ${w} mph`:'');
+    const whyTxt=!ok?'No organized storm. Missing: '+need.filter(n=>!n[0]).map(n=>n[1]).join('; ')+'.':v.land?'Over land the storm is cut off from warm, moist ocean air, so it weakens fast.':lat<0?'Southern Hemisphere: the Coriolis effect spins it clockwise.':'Northern Hemisphere: the Coriolis effect spins it counterclockwise.';
+    $('#hwhy').textContent=whyTxt;
+    $('#hready').innerHTML=need.map(n=>`<span class="${n[0]?'y':'n'}">${n[0]?'Yes':'No'}: ${n[1]}</span>`).join('');
+    const g=$('#stg'),sc=w?(.4+.6*Math.min(1,w/160)):.3;g.setAttribute('transform',`translate(150 150) scale(${lat<0?-sc:sc} ${sc}) translate(-150 -150)`);g.setAttribute('opacity',w?(.45+.55*Math.min(1,w/120)).toFixed(2):'.25');
+    $('#eye').setAttribute('opacity',w>=74?'1':'0');$('#landp').setAttribute('opacity',v.land?'1':'0');
+    $('#hland').textContent=v.land?'Move it back over water':'Send it ashore';
+    if(!v.land&&w>=111){hit=true;HV.hit=true}
+    $('#hmis').innerHTML=hit?'<b>Mission complete:</b> you built a major hurricane. Now try sending it ashore.':'<b>Mission:</b> reach Category 3 or stronger over water.';
+  };
+  const set=()=>{$('#ht').value=v.t;$('#hh').value=v.h;$('#hs').value=v.sh;$('#hl').value=v.lat};set();
+  $('#ht').oninput=e=>{v.t=+e.target.value;upd()};$('#hh').oninput=e=>{v.h=+e.target.value;upd()};
+  $('#hs').onchange=e=>{v.sh=e.target.value;upd()};$('#hl').onchange=e=>{v.lat=e.target.value;upd()};
+  $('#hland').onclick=()=>{v.land=!v.land;upd()};upd();
+  return()=>{const r=gradeRows(stages,2,'hs');if(!r)return null;if(!hit)return{need:'Finish the mission first: build a Category 3 or stronger hurricane over water.'};return{score:r.score+12,max:20,ans:{...r.ans,mission:1}}};
+};
+LABS.em=(el,saved)=>{
+  const W=['Radio waves','Microwaves','Infrared','Visible light','Ultraviolet','X-rays','Gamma rays'];
+  const pool=[5,0,3,6,1,4,2];let order=saved?saved.ans.order:[];
+  const apps=[['A doctor checks a broken wrist',[5]],['Killing germs on hospital tools and in drinking water',[4]],['Heating leftover pizza',[1]],['A Wi-Fi router sending data to a Chromebook',[0,1]],['Internet data racing through thin glass fibers',[2,3]],['Radiation therapy that destroys a tumor',[5,6]],['A space telescope seeing baby stars through dust clouds',[2]]];
+  const items=apps.map((a,i)=>({k:'a'+i,label:a[0],opts:W,ok:a[1]}));
+  let wave='';{let ph=0,d='';for(let x=0;x<=600;x+=2){const k=.03+(x/600)**2*.55;ph+=k*2;d+=(x?'L':'M')+x+','+(40+24*Math.sin(ph)).toFixed(1)}wave=`<svg viewBox="0 0 600 80" preserveAspectRatio="none" style="height:70px" aria-hidden="true"><defs><linearGradient id="emg"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".5" stop-color="#e0457b"/><stop offset="1" stop-color="#6a34b0"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#emg)" stroke-width="3"/></svg>`}
+  const paint=()=>{
+    $('#slots').innerHTML=W.map((w,i)=>{const o=order[i];const cls=o===undefined?'':saved?(o===i?'good':'bad'):'f';return `<div class="slot ${cls}">${o===undefined?i+1:W[o]}</div>`}).join('');
+    $('#pool').innerHTML=pool.map(p=>`<button type="button" class="chipb" data-w="${p}" ${saved||order.includes(p)?'disabled':''}>${W[p]}</button>`).join('');
+    $('#pool').querySelectorAll('.chipb').forEach(b=>b.onclick=()=>{order.push(+b.dataset.w);paint()});
+  };
+  el.innerHTML=`<p class="task">Click the waves in order from <b>lowest energy</b> to <b>highest energy</b>.</p>${wave}<div class="ends"><span>Longer wavelength · lower frequency · less energy</span><span style="text-align:right">Shorter · higher · more energy</span></div><div class="slots" id="slots"></div><div class="chips" id="pool"></div>${saved?(saved.ans.order.every((o,i)=>o===i)?'':`<p class="fix">Correct order: ${W.join(' → ')}</p>`):'<div class="btns"><button type="button" class="btn ghost" id="undo">Undo</button><button type="button" class="btn ghost" id="clr">Clear</button></div>'}<p class="sub">Match each job to the best wave</p>${rowsHTML(items,saved,'em')}`;
+  paint();
+  if(!saved){$('#undo').onclick=()=>{order.pop();paint()};$('#clr').onclick=()=>{order=[];paint()}}
+  return()=>{if(order.length<7)return null;const r=gradeRows(items,2,'em');if(!r)return null;const c=order.filter((o,i)=>o===i).length;return{score:r.score+c,max:21,ans:{...r.ans,order:[...order]}}};
+};
+LABS.stars=(el,saved)=>{
+  const cls=['Main sequence star','Giant or supergiant','White dwarf'],L=['A','B','C','D','E'];
+  const hr=[{k:'A',label:'Star A',opts:cls,ok:[0]},{k:'B',label:'Star B',opts:cls,ok:[0]},{k:'C',label:'Star C',opts:cls,ok:[0]},{k:'D',label:'Star D',opts:cls,ok:[1]},{k:'E',label:'Star E',opts:cls,ok:[2]},{k:'sun',label:'Which star is most like our Sun?',opts:L,ok:[1]},{k:'hot',label:'Which star is the hottest?',opts:L,ok:[0]},{k:'big',label:'Which star is cool but very bright because it is huge?',opts:L,ok:[3]}];
+  const lc=['Main sequence star','Red giant','Red supergiant','Planetary nebula','White dwarf','Supernova','Neutron star or black hole'];
+  const low=[0,1,3,4].map((o,i)=>({k:'l'+i,opts:lc,ok:[o]})),big=[0,2,5,6].map((o,i)=>({k:'m'+i,opts:lc,ok:[o]}));
+  const col=x=>{const c=['#9bb0ff','#cad7ff','#fff4ea','#ffd2a1','#ff8c52'];const t=Math.max(0,Math.min(.999,(x-50)/300))*4;return c[Math.floor(t)]};
+  const R=rng(42);let bg='';
+  for(let i=0;i<80;i++){const t=R(),x=60+t*285+(R()-.5)*14,y=30+t*210+(R()-.5)*22;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${col(x)}" opacity=".45"/>`}
+  for(let i=0;i<16;i++){const x=270+R()*70,y=45+R()*50;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${col(x)}" opacity=".45"/>`}
+  for(let i=0;i<10;i++){const x=85+R()*40,y=215+R()*25;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="${col(x)}" opacity=".5"/>`}
+  const S5=[['A',65,40,10],['B',200,133,7],['C',330,229,5],['D',300,60,13],['E',100,226,4]];
+  const svg=`<svg viewBox="0 0 380 300" role="img" aria-label="H-R diagram with five lettered stars"><defs><linearGradient id="tg"><stop offset="0" stop-color="#9bb0ff"/><stop offset=".3" stop-color="#e9eeff"/><stop offset=".5" stop-color="#fff1c9"/><stop offset=".75" stop-color="#ffc07a"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="380" height="300" fill="#0b1433"/><line x1="44" y1="12" x2="44" y2="252" stroke="#7d8bb8"/><line x1="44" y1="252" x2="370" y2="252" stroke="#7d8bb8"/><text transform="translate(18 132) rotate(-90)" text-anchor="middle" fill="#c4cde8" font-size="12">Brightness (luminosity) →</text><rect x="46" y="258" width="322" height="7" rx="3" fill="url(#tg)"/>${[['30,000 K',60],['10,000 K',140],['6,000 K',212],['3,000 K',335]].map(t=>`<text x="${t[1]}" y="280" text-anchor="middle" fill="#c4cde8" font-size="11">${t[0]}</text>`).join('')}<text x="207" y="296" text-anchor="middle" fill="#c4cde8" font-size="11">Hotter ← Surface temperature → Cooler</text>${bg}${S5.map(s=>`<circle cx="${s[1]}" cy="${s[2]}" r="${s[3]}" fill="${col(s[1])}" stroke="#fff" stroke-width="1.5"/><text x="${s[1]+s[3]+5}" y="${s[2]+5}" fill="#ffd27a" font-size="16" font-weight="700" style="paint-order:stroke;stroke:#0b1433;stroke-width:4px">${s[0]}</text>`).join('')}</svg>`;
+  const flow=(arr,pre)=>`<div class="flow"><span class="fx">Nebula</span><span class="ar">→</span><span class="fx">Protostar</span>${arr.map(it=>`<span class="ar">→</span>${selHTML(it,saved,pre)}`).join('')}</div>`;
+  el.innerHTML=`<p class="task">Use the H-R diagram to classify stars A–E. Faint dots are other stars, for reference.</p><div class="figrow">${svg}<div>${rowsHTML(hr.slice(0,5),saved,'hr')}</div></div>${rowsHTML(hr.slice(5),saved,'hr')}<p class="sub">Build each life cycle</p><b>Sun-like star</b>${flow(low,'lc')}<b>Massive star (more than about 8 times the Sun’s mass)</b>${flow(big,'lc')}`;
+  return()=>merge(gradeRows(hr,2,'hr'),gradeRows([...low,...big],1,'lc'));
+};
+LABS.galaxies=(el,saved)=>{
+  const T=['Spiral','Elliptical','Irregular'];
+  const G=[['spiral',11,{rot:20}],['elliptical',23,{e:1.6,rot:-25}],['irregular',37,{}],['spiral',41,{bar:1,rot:-30,tilt:.6}],['irregular',53,{}],['elliptical',61,{e:1.05}]];
+  const items=G.map((g,i)=>({k:'g'+i,label:'Galaxy '+(i+1),opts:T,ok:[{spiral:0,elliptical:1,irregular:2}[g[0]]]}));
+  let pick=saved?saved.ans.pick:null;
+  const R=rng(77);let mw='';for(let a=0;a<4;a++){const major=a%2===0;for(let i=0;i<170;i++){const t=i/170,ang=a*Math.PI/2+t*3*Math.PI/1.2,r=24+t*118;mw+=`<circle cx="${(160+r*Math.cos(ang)+(R()-.5)*9).toFixed(1)}" cy="${(160+r*Math.sin(ang)+(R()-.5)*9).toFixed(1)}" r="${(R()*1.2+.4).toFixed(2)}" fill="${R()>.4?'#a9c8ff':'#fff1d6'}" opacity="${major?.85:.45}"/>`}}
+  const spots=[['P',160,160],['Q',232,186],['R',294,32],['S',162,302]];
+  const map=()=>`<svg viewBox="0 0 320 320" role="img" aria-label="Top-down map of the Milky Way with spots P, Q, R, S"><defs><radialGradient id="mwc"><stop offset="0" stop-color="#fff3d1"/><stop offset=".5" stop-color="#ffcf85" stop-opacity=".8"/><stop offset="1" stop-color="#ff9b4a" stop-opacity="0"/></radialGradient></defs><rect width="320" height="320" fill="#05070f"/><circle cx="160" cy="160" r="150" fill="#6f87d6" opacity=".08"/>${mw}<ellipse cx="160" cy="160" rx="34" ry="11" transform="rotate(25 160 160)" fill="#ffe2a8" opacity=".85"/><circle cx="160" cy="160" r="26" fill="url(#mwc)"/>${spots.map(s=>`<g class="mk" data-s="${s[0]}" tabindex="0" role="button" aria-label="Spot ${s[0]}"><circle class="ring" cx="${s[1]}" cy="${s[2]}" r="13" fill="${pick===s[0]?'#ff5a36':'#0b1433'}" fill-opacity="${pick===s[0]?1:.6}" stroke="#fff" stroke-width="2"/><text x="${s[1]}" y="${s[2]+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${s[0]}</text></g>`).join('')}${saved?'<text x="246" y="214" fill="#ffd27a" font-size="12" style="paint-order:stroke;stroke:#05070f;stroke-width:4px">Orion Arm: us!</text>':''}</svg>`;
+  const draw=()=>{$('#mw').innerHTML=map()+`<p class="${saved?(pick==='Q'?'mark':'fix'):''}" style="margin:6px 0 0">${saved?(pick==='Q'?'Correct: spot Q, in the Orion Arm about halfway out.':'Answer: spot Q, in the Orion Arm about halfway out.'):pick?'You picked spot '+pick+'.':'Click a spot.'}</p>`;
+    if(!saved)$('#mw').querySelectorAll('.mk').forEach(g=>{const f=()=>{pick=g.dataset.s;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})};
+  el.innerHTML=`<p class="task">Classify each galaxy by its shape.</p><div class="grid3">${G.map((g,i)=>`<div class="mini"><b>Galaxy ${i+1}</b>${galaxy(g[0],g[1],g[2])}${selHTML(items[i],saved,'ga')}</div>`).join('')}</div><p class="sub">Where do we live?</p><p class="task">This is a top-down view of the Milky Way. Click the spot where our solar system is.</p><div id="mw" style="max-width:380px"></div>`;
+  draw();
+  return()=>{const r=gradeRows(items,2,'ga');if(!r||!pick)return null;return{score:r.score+(pick==='Q'?4:0),max:16,ans:{...r.ans,pick}}};
+};
+
+/* ---------- views ---------- */
+const app=$('#app');
+function scene(){
+  const pts={seasons:[150,232],tides:[300,352],weather:[455,236],hurricane:[610,330],em:[765,214],stars:[905,140],galaxies:[1030,80],final:[1135,190]};
+  const order=['seasons','tides','weather','hurricane','em','stars','galaxies','final'];
+  const P=order.map(k=>pts[k]);let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]},${p2[1]}`}
+  const R=rng(9);let stars='';for(let i=0;i<170;i++){const x=R()*1200,y=R()*330;const o=Math.max(0,(x/1200)*1.4-(y/420)*.6-.15);if(o>.05)stars+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(R()*1.3+.4).toFixed(1)}" fill="#fff" opacity="${Math.min(1,o).toFixed(2)}"/>`}
+  let gal='';{const R2=rng(5);for(let a=0;a<2;a++)for(let i=0;i<90;i++){const t=i/90,ang=a*Math.PI+t*3.2*Math.PI,r=4+t*34;gal+=`<circle cx="${(1090+r*Math.cos(ang)+(R2()-.5)*4).toFixed(1)}" cy="${(70+r*Math.sin(ang)*.55+(R2()-.5)*3).toFixed(1)}" r="${(R2()*.9+.4).toFixed(1)}" fill="#cfe0ff" opacity="${(.95-t*.5).toFixed(2)}"/>`}}
+  let wave='';{let ph=0,dd='';for(let x=690;x<=850;x+=2){ph+=(.06+((x-690)/160)**2*.5);dd+=(x>690?'L':'M')+x+','+(140+12*Math.sin(ph)).toFixed(1)}wave=`<path d="${dd}" fill="none" stroke="#ff7fb0" stroke-width="3"/>`}
+  let spiral='';for(let a=0;a<3;a++){let dd='';for(let i=0;i<=24;i++){const t=i/24,r=34*(1-t)+4,f=a*2.09-3*t;dd+=(i?'L':'M')+(640+r*Math.cos(f)).toFixed(1)+','+(268+r*Math.sin(f)*.8).toFixed(1)}spiral+=`<path d="${dd}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>`}
+  const mk=order.map(k=>{const s=byId[k],[x,y]=pts[k],dn=isDone(s);return `<g class="mk" data-go="${k}" tabindex="0" role="button" aria-label="${s.title}${dn?', complete':''}"><circle class="ring" cx="${x}" cy="${y}" r="27" fill="${dn?'#fff':s.c}" stroke="#fff" stroke-width="3"/>${dn?`<path d="M${x-11},${y} l7,8 l15,-16" fill="none" stroke="${s.c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${x}" y="${y+9}" text-anchor="middle" fill="#fff" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="800" font-size="27">${k==='final'?'★':s.n}</text>`}<text class="lb" x="${x}" y="${y+48}" text-anchor="middle">${s.title}</text></g>`}).join('');
+  return `<svg viewBox="0 0 1200 420" role="img" aria-label="Expedition map from the ocean to the galaxy"><defs><linearGradient id="sky" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8fd6ea"/><stop offset=".33" stop-color="#3f7cc4"/><stop offset=".6" stop-color="#1b2c6b"/><stop offset="1" stop-color="#060a20"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="420" fill="url(#sky)"/>${stars}<circle cx="120" cy="105" r="90" fill="url(#sg)"/><circle cx="120" cy="105" r="46" fill="#ffd147"/><g fill="#fff" opacity=".92"><circle cx="420" cy="178" r="26"/><circle cx="452" cy="164" r="34"/><circle cx="492" cy="176" r="26"/><rect x="398" y="176" width="118" height="26" rx="13"/></g><g fill="#fff" opacity=".7"><circle cx="300" cy="120" r="16"/><circle cx="322" cy="112" r="21"/><circle cx="346" cy="122" r="15"/></g><path d="M0,330 C80,318 160,342 240,330 S400,318 480,332 S640,344 720,328 L720,420 L0,420Z" fill="#0b6b74"/><path d="M0,330 C80,318 160,342 240,330 S400,318 480,332 S640,344 720,328" fill="none" stroke="#7fe3ea" stroke-width="3"/><path d="M720,328 C760,322 800,360 820,420 L720,420Z" fill="#0b6b74" opacity=".6"/>${spiral}<circle cx="640" cy="268" r="5" fill="#0b6b74"/>${wave}<circle cx="880" cy="70" r="30" fill="#ff7a45" opacity=".3"/><circle cx="880" cy="70" r="20" fill="#ff7a45"/><circle cx="960" cy="230" r="6" fill="#bcd0ff"/><circle cx="830" cy="250" r="3" fill="#fff"/>${gal}<circle cx="1090" cy="70" r="7" fill="#fff3d1"/><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".9"/>${mk}</svg>`;
+}
+function hub(msg){
+  const dn=stationsDone(),fd=isDone(FINAL);
+  app.innerHTML=`<header class="top band"><div class="wrap"><div><h1>Earth & Sky Expedition</h1><p>Six weeks test review. Travel from the ocean to the edge of the galaxy: read the field notes, run each lab, answer the checkpoint questions, and explain your thinking. About 90 minutes.</p></div>
+  <div class="who"><div class="f"><label>First and last name<input id="nm" value="${esc(S.name)}" autocomplete="name" placeholder="Type your name"></label><label>Class period<input id="pd" value="${esc(S.period)}" placeholder="e.g. 3rd"></label></div>
+  <div class="prog"><span>Stations complete <b>${dn} / 7</b>${fd?' + Final':''}</span><span>Points <b>${total()} / ${totalMax()}</b></span></div><div class="bar"><i style="width:${Math.round((dn+(fd?1:0))/8*100)}%"></i></div>${msg?`<p class="warn">${msg}</p>`:''}</div></div></header>
+  <div class="scene">${scene()}</div>
+  <section class="band"><div class="wrap"><div class="cards">${ALL.map(s=>{const d=isDone(s),lk=s.id==='final'&&dn<7;return `<button class="card" style="--c:${s.c}" data-go="${s.id}" type="button"><span class="n">${s.id==='final'?'★ Final':'Station '+s.n}</span><h3>${s.title}</h3><p>${s.sub} · TEKS ${s.teks} · about ${s.mins} min</p><span class="st ${d?'done':lk?'lock':''}">${d?'Complete · '+score(s)+' / '+maxOf(s)+' pts':lk?'Unlocks after all 7 stations':started(s)?'In progress · '+score(s)+' pts':'Not started'}</span></button>`}).join('')}</div>
+  <div class="foot"><span>Your work saves automatically on this Chromebook. When you finish, open <b>My report</b> to download your work.</span><button class="btn" data-go="report" type="button">My report</button></div></div></section>`;
+  const nm=$('#nm'),pd=$('#pd');nm.oninput=()=>{S.name=nm.value;save()};pd.oninput=()=>{S.period=pd.value;save()};
+  if(msg)nm.focus();
+}
+function qCard(key,q,n){const a=S.mc[key],ans=a!==undefined;
+  return `<div class="q ${ans?(a===q.c?'right':'wrong'):''}" data-k="${key}"><p class="qn">Question ${n}${q.t?' · TEKS '+q.t:''}</p><p class="qt">${q.q}</p><div class="opts">${q.a.map((o,i)=>`<button type="button" class="opt ${ans&&i===q.c?'is-c':''} ${ans&&i===a&&a!==q.c?'is-x':''}" data-i="${i}" ${ans?'disabled':''}><span class="L">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>${ans?`<p class="why"><b>${a===q.c?'Correct! +10.':'Not quite.'}</b> ${q.why}</p>`:''}</div>`}
+function doneBox(s){const i=ALL.indexOf(s),nx=ALL[i+1];const c=[[mcDone(s),'All questions answered'],...(s.id==='final'?[]:[[labDone(s),'Lab checked']]),[words(S.wr[s.id])>=MINW,`Written answer (${MINW}+ words)`]];
+  return `<div class="done"><div><h3 style="font-size:28px;color:var(--c)">${isDone(s)?(s.id==='final'?'Summit reached!':'Station complete!'):'To finish this '+(s.id==='final'?'challenge':'station')}</h3><ul>${c.map(x=>`<li class="${x[0]?'y':'n'}">${x[0]?'Done':'To do'}: ${x[1]}</li>`).join('')}</ul></div><div class="btns"><button class="btn ghost" data-go="hub" type="button">Back to map</button>${s.id==='final'?'<button class="btn" data-go="report" type="button">My report</button>':nx&&nx.id!=='final'?`<button class="btn" data-go="${nx.id}" type="button">Next: ${nx.title}</button>`:'<button class="btn" data-go="final" type="button">Final Summit</button>'}</div></div>`}
+function station(s){
+  if(s.id==='final'&&stationsDone()<7){
+    const left=ST.filter(x=>!isDone(x)).map(x=>x.title).join(', ');
+    app.innerHTML=`<header class="sh band" style="--c:${s.c}"><div class="wrap"><div><a href="#hub">← Expedition map</a><h2>${s.title}</h2><p class="meta">Locked until every station is complete.</p></div></div></header><section class="band" style="--c:${s.c}"><div class="wrap panel"><p>Still to finish: <b>${left}</b>.</p><p>Each station needs every question answered, the lab checked, and a written answer of ${MINW} or more words.</p><button class="btn" data-go="hub" type="button">Back to map</button></div></section>`;return}
+  app.innerHTML=`<header class="sh band" style="--c:${s.c}"><div class="wrap"><div><a href="#hub">← Expedition map</a><p class="meta">${s.id==='final'?'Final challenge':'Station '+s.n+' of 7'} · TEKS ${s.teks} · about ${s.mins} minutes</p><h2>${s.title}</h2></div><div class="chip">Points<b id="pts">${score(s)} / ${maxOf(s)}</b></div></div></header>
+  <section class="band" style="--c:${s.c}"><div class="wrap">
+  ${s.id==='final'?'<p class="task">Twelve mixed questions from all six weeks, then one claim-evidence-reasoning answer. No notes on this one: show what you know.</p>':`<div class="two"><div class="panel notes"><h3>Field notes</h3>${s.notes}</div><div class="panel lab"><h3>Lab</h3><div id="lab"></div><div class="labfoot" id="lf"></div></div></div>`}
+  <h3 style="font-size:34px;margin:32px 0 14px">Checkpoint questions</h3><div class="qs">${s.qs.map((q,i)=>qCard(s.id+'-'+i,q,i+1)).join('')}</div>
+  <h3 style="font-size:34px;margin:32px 0 10px">Explain it</h3><label for="wr" class="task" style="display:block">${s.write}</label><textarea id="wr" placeholder="Write at least two complete sentences.">${esc(S.wr[s.id]||'')}</textarea><p class="wc" id="wcount"></p>
+  <div id="db" style="margin-top:28px"></div></div></section>`;
+  const wr=$('#wr'),wc=()=>{const n=words(wr.value);$('#wcount').textContent=n+' words'+(n>=MINW?' · enough to count':` · write at least ${MINW}`);$('#wcount').className='wc'+(n>=MINW?' ok':'')};
+  wr.oninput=()=>{S.wr[s.id]=wr.value;save();wc();$('#db').innerHTML=doneBox(s)};wc();
+  $('#db').innerHTML=doneBox(s);
+  if(s.id!=='final'){
+    const saved=S.it[s.id];const grade=LABS[s.id]($('#lab'),saved);
+    const lf=$('#lf');
+    if(saved)lf.innerHTML=`<span class="score">Lab score: ${saved.score} / ${saved.max}</span>`;
+    else{lf.innerHTML=`<button class="btn" id="chk" type="button">Check my lab</button><span class="msg" id="lmsg"></span>`;
+      $('#chk').onclick=()=>{const r=grade();if(!r||r.need){$('#lmsg').textContent=r&&r.need?r.need:'Answer every part of the lab first.';return}
+        S.it[s.id]={score:r.score,max:r.max,ans:r.ans};save();const y=window.scrollY;station(s);window.scrollTo(0,y)}}
+  }
+}
+function report(){
+  const rows=ALL.map(s=>`<tr><td>${s.id==='final'?'Final Summit':'Station '+s.n+': '+s.title}</td><td>${s.teks}</td><td class="num">${mcRight(s)} / ${s.qs.length}</td><td class="num">${s.id==='final'?'—':S.it[s.id]?S.it[s.id].score+' / '+S.it[s.id].max:'not checked'}</td><td class="num">${score(s)} / ${maxOf(s)}</td><td>${isDone(s)?'Complete':started(s)?'In progress':'Not started'}</td></tr>`).join('');
+  app.innerHTML=`<header class="sh band" style="--c:#0b1433"><div class="wrap"><div><a href="#hub">← Expedition map</a><p class="meta">${esc(S.name)||'No name yet'}${S.period?' · Period '+esc(S.period):''}</p><h2>My report</h2></div><div class="chip">Total<b>${total()} / ${totalMax()}</b></div></div></header>
+  <section class="band" style="--c:#0b1433"><div class="wrap"><div class="scroll"><table><thead><tr><th>Stop</th><th>TEKS</th><th>Questions</th><th>Lab</th><th>Points</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h3 style="font-size:30px;margin:28px 0 6px">Written answers</h3>${ALL.map(s=>`<p style="margin:16px 0 0"><b>${s.title}:</b> ${s.write}</p><div class="resp" style="--c:${s.c}">${esc(S.wr[s.id]||'(no answer yet)')}</div>`).join('')}
+  <div class="confirm" id="cf"><p style="margin:0 0 10px"><b>Finished?</b> This downloads your report file, then clears the game so the next student can start fresh on this Chromebook.</p><div class="btns"><button class="btn" id="dl" type="button" ${S.name.trim()?'':'disabled'}>Download my work & reset</button><button class="btn ghost" data-go="hub" type="button">Keep working</button></div>${S.name.trim()?'':'<p class="fix">Type your name on the map page first.</p>'}</div></div></section>`;
+  const dl=$('#dl');if(dl)dl.onclick=()=>{
+    $('#cf').innerHTML=`<p style="margin:0 0 10px"><b>Are you sure?</b> Your answers will be erased from this Chromebook after the file downloads.</p><div class="btns"><button class="btn" id="yes" type="button">Yes, download and reset</button><button class="btn ghost" id="no" type="button">Cancel</button></div>`;
+    $('#no').onclick=report;
+    $('#yes').onclick=()=>{download();setTimeout(()=>{S=fresh();save();location.hash='#hub';hub('Work downloaded and reset. Next student: type your name to begin.')},700)};
+  };
+}
+function download(){
+  const d=new Date();const qline=s=>s.qs.map((q,i)=>{const a=S.mc[s.id+'-'+i];return `<li>${q.q}<br><i>Answer:</i> ${a===undefined?'(blank)':esc(q.a[a])} ${a===q.c?'✔':'✘ (correct: '+esc(q.a[q.c])+')'}</li>`}).join('');
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Earth & Sky Expedition – ${esc(S.name)}</title><style>body{font:15px/1.5 Verdana,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#10183a}h1{margin:0}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd;padding:6px;text-align:left}.r{border-left:4px solid #ff5a36;background:#f4f6fb;padding:8px;white-space:pre-wrap}</style></head><body><h1>Earth & Sky Expedition – Six Weeks Review</h1><p><b>${esc(S.name)}</b> · Period ${esc(S.period)} · ${d.toLocaleString()}</p><p><b>Total: ${total()} / ${totalMax()} points</b></p><table><tr><th>Stop</th><th>TEKS</th><th>Questions right</th><th>Lab</th><th>Points</th></tr>${ALL.map(s=>`<tr><td>${s.title}</td><td>${s.teks}</td><td>${mcRight(s)} / ${s.qs.length}</td><td>${s.id==='final'?'—':S.it[s.id]?S.it[s.id].score+' / '+S.it[s.id].max:'not checked'}</td><td>${score(s)} / ${maxOf(s)}</td></tr>`).join('')}</table>${ALL.map(s=>`<h2>${s.title} (TEKS ${s.teks})</h2><ol>${qline(s)}</ol><p><b>Written:</b> ${s.write}</p><div class="r">${esc(S.wr[s.id]||'(blank)')}</div>`).join('')}</body></html>`;
+  try{const b=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=('Earth-Sky-Review-'+(S.name||'student').trim().replace(/[^A-Za-z0-9]+/g,'-')+'.html');document.body.appendChild(a);a.click();a.remove()}catch(e){}
+}
+function render(top){
+  const h=(location.hash||'#hub').slice(1);
+  if(h==='report')report();
+  else if(byId[h]){if(!S.name.trim()){hub('Type your name before you start a station.');}else station(byId[h])}
+  else hub();
+  if(top)window.scrollTo(0,0);
+}
+app.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){const t=g.dataset.go;if(t==='hub'){if(location.hash==='#hub'||!location.hash)render(true);else location.hash='#hub'}else if(byId[t]&&!S.name.trim()){hub('Type your name before you start a station.')}else{location.hash='#'+t}return}
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){const card=o.closest('.q'),k=card.dataset.k;if(S.mc[k]!==undefined)return;S.mc[k]=+o.dataset.i;save();
+    const[sid,qi]=k.split('-');const s=byId[sid];card.outerHTML=qCard(k,s.qs[+qi],+qi+1);const p=$('#pts');if(p)p.textContent=score(s)+' / '+maxOf(s);$('#db').innerHTML=doneBox(s)}
+});
+app.addEventListener('keydown',e=>{const g=e.target.closest('g[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+window.addEventListener('hashchange',()=>render(true));
+const start=d=>{S=(d&&d.mc)?d:(load()||fresh());render(true)};
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
